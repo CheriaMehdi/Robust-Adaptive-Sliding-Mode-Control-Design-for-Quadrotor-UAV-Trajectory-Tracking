@@ -1,4 +1,12 @@
-# Quadrotor Trajectory Tracking using Sliding Mode Control and Adaptive Fuzzy Gain Scheduling
+# Quadrotor control | Figure-eight tracking under disturbances
+
+How does adaptive gain scheduling affect tracking when a quadrotor experiences external torques? This MATLAB simulation compares a fixed-gain sliding mode controller (SMC) with an adaptive fuzzy gain-scheduled variant (AFGS-SMC) on a six-degree-of-freedom model.
+
+[Control architecture](scheme.jpg) · [Disturbed trajectory](3D_shape_disturb.jpg) · [Error metrics](RMSE_ISE.png)
+
+![Top view of the figure-eight trajectory under disturbance](8_SHAPE.jpg)
+
+**Reading the plots.** Compare each trajectory against the same reference, then inspect attitude and position errors separately. RMSE summarizes typical error magnitude. ISE accumulates squared error over the simulation interval.
 
 ### *Editors: Samer Shili & Mehdi Cheria*
 
@@ -822,7 +830,7 @@ The xy-projection highlights the drift more clearly:
 - Classical SMC diverges significantly due to fixed switching gain.  
 - AFGS-SMC adapts its gain instantly → maintains trajectory shape.  
 
-![UP view](8_SHAPE.jpg)
+[Top-view comparison](8_SHAPE.jpg)
 
 ---
 
@@ -892,23 +900,8 @@ AFGS-SMC improves:
 - **Disturbance RMSE by ~46%**  
 - **Disturbance ISE by ~71%**
 
-This proves that adaptive gain scheduling **substantially enhances robustness** compared to fixed-gain SMC.
+In the reported disturbance scenario, adaptive gain scheduling reduced the simulated tracking errors. These percentages apply to the model, gains and disturbance inputs above.
 
-### ✔ Final Outcome  
-AFGS-SMC offers:
+## Scope of the results
 
-- smoother attitude stabilization,  
-- better disturbance rejection,  
-- reduced chattering,  
-- improved stability margins,  
-- accurate tracking even under aggressive maneuvers & external disturbances.
-
-Thus, **AFGS-SMC is clearly more suitable for real-world UAV deployment**, where uncertainties and wind disturbances are unavoidable.
-
----
-
-
-
-
-
-
+The comparison is simulation-based. Flight validation would require actuator limits, sensor noise, timing constraints and closed-loop tests on a physical platform.
