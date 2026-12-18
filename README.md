@@ -1,6 +1,24 @@
-# Quadrotor Trajectory Tracking using Sliding Mode Control and Adaptive Fuzzy Gain Scheduling
+# Quadrotor control | Figure-eight tracking under disturbances
+
+How does adaptive gain scheduling affect tracking when a quadrotor experiences external torques? This MATLAB simulation compares a fixed-gain sliding mode controller (SMC) with an adaptive fuzzy gain-scheduled variant (AFGS-SMC) on a six-degree-of-freedom model.
+
+[Control architecture](scheme.jpg) · [Disturbed trajectory](3D_shape_disturb.jpg) · [Error metrics](RMSE_ISE.jpg)
+
+![Top view of the figure-eight trajectory under disturbance](8_SHAPE.jpg)
+
+**Reading the plots.** Compare each trajectory against the same reference, then inspect attitude and position errors separately. RMSE summarizes typical error magnitude. ISE accumulates squared error over the simulation interval.
 
 ### *Editors: Samer Shili & Mehdi Cheria*
+
+## Reproduce the simulations
+
+Open the repository root in MATLAB with Fuzzy Logic Toolbox available for the Sugeno controller in [createFIS.m](createFIS.m). Save any open workspace first, as the scripts clear variables and close figures. Run one script at a time and save the figures before starting another run.
+
+| Experiment | Script |
+| --- | --- |
+| Nominal figure eight | [simulate_8shape.m](simulate_8shape.m) |
+| Figure eight with disturbances | [simulate_8shape_disturb.m](simulate_8shape_disturb.m) |
+| Helical trajectory | [simulate_Hshape.m](simulate_Hshape.m) |
 
 ## **Abstract**
 
@@ -822,7 +840,7 @@ The xy-projection highlights the drift more clearly:
 - Classical SMC diverges significantly due to fixed switching gain.  
 - AFGS-SMC adapts its gain instantly → maintains trajectory shape.  
 
-![UP view](8_SHAPE.jpg)
+[Top-view comparison](8_SHAPE.jpg)
 
 ---
 
@@ -852,7 +870,7 @@ The bar plots and summary table quantify performance:
 **Figure: RMSE / ISE Comparison**  
 
 ![comparaison errors](RMSE_comparaison_plot.png)
-![comparaison errors](RMSE_ISE.png)
+![comparaison errors](RMSE_ISE.jpg)
 
 ### **Key Observations**
 - AFGS-SMC reduces **steady-state tracking error by more than half**.  
@@ -892,23 +910,8 @@ AFGS-SMC improves:
 - **Disturbance RMSE by ~46%**  
 - **Disturbance ISE by ~71%**
 
-This proves that adaptive gain scheduling **substantially enhances robustness** compared to fixed-gain SMC.
+In the reported disturbance scenario, adaptive gain scheduling reduced the simulated tracking errors. These percentages apply to the model, gains and disturbance inputs above.
 
-### ✔ Final Outcome  
-AFGS-SMC offers:
+## Scope of the results
 
-- smoother attitude stabilization,  
-- better disturbance rejection,  
-- reduced chattering,  
-- improved stability margins,  
-- accurate tracking even under aggressive maneuvers & external disturbances.
-
-Thus, **AFGS-SMC is clearly more suitable for real-world UAV deployment**, where uncertainties and wind disturbances are unavoidable.
-
----
-
-
-
-
-
-
+The comparison is simulation-based. Flight validation would require actuator limits, sensor noise, timing constraints and closed-loop tests on a physical platform.
