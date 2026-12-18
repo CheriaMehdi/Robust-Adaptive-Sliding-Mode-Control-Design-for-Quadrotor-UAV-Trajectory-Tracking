@@ -2,13 +2,23 @@
 
 How does adaptive gain scheduling affect tracking when a quadrotor experiences external torques? This MATLAB simulation compares a fixed-gain sliding mode controller (SMC) with an adaptive fuzzy gain-scheduled variant (AFGS-SMC) on a six-degree-of-freedom model.
 
-[Control architecture](scheme.jpg) · [Disturbed trajectory](3D_shape_disturb.jpg) · [Error metrics](RMSE_ISE.png)
+[Control architecture](scheme.jpg) · [Disturbed trajectory](3D_shape_disturb.jpg) · [Error metrics](RMSE_ISE.jpg)
 
 ![Top view of the figure-eight trajectory under disturbance](8_SHAPE.jpg)
 
 **Reading the plots.** Compare each trajectory against the same reference, then inspect attitude and position errors separately. RMSE summarizes typical error magnitude. ISE accumulates squared error over the simulation interval.
 
 ### *Editors: Samer Shili & Mehdi Cheria*
+
+## Reproduce the simulations
+
+Open the repository root in MATLAB with Fuzzy Logic Toolbox available for the Sugeno controller in [createFIS.m](createFIS.m). Save any open workspace first, as the scripts clear variables and close figures. Run one script at a time and save the figures before starting another run.
+
+| Experiment | Script |
+| --- | --- |
+| Nominal figure eight | [simulate_8shape.m](simulate_8shape.m) |
+| Figure eight with disturbances | [simulate_8shape_disturb.m](simulate_8shape_disturb.m) |
+| Helical trajectory | [simulate_Hshape.m](simulate_Hshape.m) |
 
 ## **Abstract**
 
@@ -860,7 +870,7 @@ The bar plots and summary table quantify performance:
 **Figure: RMSE / ISE Comparison**  
 
 ![comparaison errors](RMSE_comparaison_plot.png)
-![comparaison errors](RMSE_ISE.png)
+![comparaison errors](RMSE_ISE.jpg)
 
 ### **Key Observations**
 - AFGS-SMC reduces **steady-state tracking error by more than half**.  
